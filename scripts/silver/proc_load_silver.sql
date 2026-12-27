@@ -210,8 +210,8 @@ BEGIN
         Truncate table silver.erp_px_cat_g1v2
         Print '>>Inserting Table :silver.erp_px_cat_g1v2'
 
-        INSERT INTO silver.erp_px_cat_g1v2(id,cat,subcat)
-        SELECT id,cat,subcat FROM bronze.erp_px_cat_g1v2
+        INSERT INTO silver.erp_px_cat_g1v2(id,cat,subcat,maintenance)
+        SELECT id,cat,subcat,maintenance FROM bronze.erp_px_cat_g1v2
 
         SET @end_time=GETDATE()
 	    PRINT '>> Load Duration:' + CAST(DATEDIFF(second,@start_time,@end_time) AS NVARCHAR) + 'seconds';
